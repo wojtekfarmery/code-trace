@@ -3,7 +3,7 @@
   "displayName": "Follow the Code",
   "description": "Plays Claude Code trace tours in VS Code: highlights each step in the editor with an explanation panel beside it.",
   "publisher": "wojtekfarmery",
-  "version": "0.14.0",
+  "version": "0.15.0",
   "license": "MIT",
   "repository": {
     "type": "git",
@@ -54,6 +54,10 @@
       {
         "command": "followTheCode.clearPoints",
         "title": "Trace: Clear Pointers"
+      },
+      {
+        "command": "followTheCode.installSkill",
+        "title": "Trace: Install Claude Skill"
       }
     ],
     "keybindings": [

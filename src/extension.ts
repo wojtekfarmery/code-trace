@@ -3,6 +3,7 @@ import { homedir } from 'node:os';
 import { join } from 'node:path';
 import * as vscode from 'vscode';
 import { TourPlayer } from './player';
+import { installSkill, offerSkill } from './skill';
 import { loadTour } from './tour';
 
 const TOURS_DIR = join(homedir(), '.claude', 'tours');
@@ -155,5 +156,8 @@ export function activate(context: vscode.ExtensionContext): void {
     pointHighlight,
     vscode.window.onDidChangeVisibleTextEditors(paintPoints),
     vscode.commands.registerCommand('followTheCode.clearPoints', clearPoints),
+    vscode.commands.registerCommand('followTheCode.installSkill', () => installSkill(context)),
   );
+
+  void offerSkill(context);
 }

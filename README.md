@@ -7,7 +7,7 @@ Ask Claude Code how something works and step through the answer in VS Code. Each
 You need two pieces: the extension plays tours, and the Claude Code skill writes them.
 
 1. Install **Follow the Code** from the VS Code Marketplace.
-2. Install the skill:
+2. Click **Install** when it offers to add the `/trace` skill, or run **Trace: Install Claude Skill** later. You can also install it from the terminal:
 
    ```bash
    npx skills add https://github.com/wojtekfarmery/code-trace
@@ -30,6 +30,7 @@ Claude follows the code, writes a tour to `~/.claude/tours/`, and opens it in VS
 | Trace: Previous Step | `Ctrl+,` | `Ctrl+,` |
 | Trace: End Tour | | |
 | Trace: Clear Pointers | | |
+| Trace: Install Claude Skill | | |
 
 Tours store absolute file paths, so they only open on the machine they were written on.
 
