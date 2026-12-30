@@ -1,6 +1,6 @@
 {
-  "name": "code-trace",
-  "displayName": "Code Trace",
+  "name": "follow-the-code",
+  "displayName": "Follow the Code",
   "description": "Plays Claude Code trace tours in VS Code: highlights each step in the editor with an explanation panel beside it.",
   "publisher": "wojtekfarmery",
   "version": "0.14.0",
@@ -35,67 +35,67 @@
   "contributes": {
     "commands": [
       {
-        "command": "codeTrace.pickTour",
+        "command": "followTheCode.pickTour",
         "title": "Trace: Open Tour",
         "icon": "$(map)"
       },
       {
-        "command": "codeTrace.next",
+        "command": "followTheCode.next",
         "title": "Trace: Next Step"
       },
       {
-        "command": "codeTrace.previous",
+        "command": "followTheCode.previous",
         "title": "Trace: Previous Step"
       },
       {
-        "command": "codeTrace.end",
+        "command": "followTheCode.end",
         "title": "Trace: End Tour"
       },
       {
-        "command": "codeTrace.clearPoints",
+        "command": "followTheCode.clearPoints",
         "title": "Trace: Clear Pointers"
       }
     ],
     "keybindings": [
       {
-        "command": "codeTrace.pickTour",
+        "command": "followTheCode.pickTour",
         "key": "ctrl+alt+t",
         "mac": "ctrl+alt+cmd+t"
       },
       {
-        "command": "codeTrace.next",
+        "command": "followTheCode.next",
         "key": "ctrl+.",
         "mac": "ctrl+.",
-        "when": "codeTrace.active"
+        "when": "followTheCode.active"
       },
       {
-        "command": "codeTrace.previous",
+        "command": "followTheCode.previous",
         "key": "ctrl+,",
         "mac": "ctrl+,",
-        "when": "codeTrace.active"
+        "when": "followTheCode.active"
       }
     ],
     "menus": {
       "commandPalette": [
         {
-          "command": "codeTrace.next",
-          "when": "codeTrace.active"
+          "command": "followTheCode.next",
+          "when": "followTheCode.active"
         },
         {
-          "command": "codeTrace.previous",
-          "when": "codeTrace.active"
+          "command": "followTheCode.previous",
+          "when": "followTheCode.active"
         },
         {
-          "command": "codeTrace.end",
-          "when": "codeTrace.active"
+          "command": "followTheCode.end",
+          "when": "followTheCode.active"
         }
       ]
     }
   },
   "scripts": {
     "build": "tsc -p .",
-    "package": "npm run build && vsce package -o code-trace.vsix",
-    "install-ext": "npm run package && code --install-extension code-trace.vsix --force"
+    "package": "npm run build && vsce package -o follow-the-code.vsix",
+    "install-ext": "npm run package && code --install-extension follow-the-code.vsix --force"
   },
   "devDependencies": {
     "@types/node": "^22.0.0",

@@ -1,4 +1,4 @@
-# Code Trace
+# Follow the Code
 
 Ask Claude Code how something works and step through the answer in VS Code. Each step highlights the real code, with an explanation panel beside it.
 
@@ -6,7 +6,7 @@ Ask Claude Code how something works and step through the answer in VS Code. Each
 
 You need two pieces: the extension plays tours, and the Claude Code skill writes them.
 
-1. Install **Code Trace** from the VS Code Marketplace.
+1. Install **Follow the Code** from the VS Code Marketplace.
 2. Install the skill:
 
    ```bash
@@ -39,7 +39,7 @@ The extension also handles links that jump to a range of lines and keep it highl
 
 ```markdown
 When you reference code, link it as
-`[file.ts:42-51](vscode://wojtekfarmery.code-trace/point?at=/abs/path/file.ts:42-51)`.
+`[file.ts:42-51](vscode://wojtekfarmery.follow-the-code/point?at=/abs/path/file.ts:42-51)`.
 Read the lines first, never guess them, and URL-encode spaces.
 ```
 
@@ -52,7 +52,7 @@ npm install
 npm run install-ext
 ```
 
-This builds `code-trace.vsix` and installs it in VS Code.
+This builds `follow-the-code.vsix` and installs it in VS Code.
 
 ## License
 

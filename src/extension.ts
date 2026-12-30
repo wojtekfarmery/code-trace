@@ -141,19 +141,19 @@ export function activate(context: vscode.ExtensionContext): void {
   const statusItem = vscode.window.createStatusBarItem(vscode.StatusBarAlignment.Left, 0);
   statusItem.text = '$(map) Tours';
   statusItem.tooltip = 'Open a trace tour (⌃⌥⌘T)';
-  statusItem.command = 'codeTrace.pickTour';
+  statusItem.command = 'followTheCode.pickTour';
   statusItem.show();
 
   context.subscriptions.push(
     player,
     statusItem,
-    vscode.commands.registerCommand('codeTrace.pickTour', () => pickTour(player)),
-    vscode.commands.registerCommand('codeTrace.next', () => player.next()),
-    vscode.commands.registerCommand('codeTrace.previous', () => player.previous()),
-    vscode.commands.registerCommand('codeTrace.end', () => player.end()),
+    vscode.commands.registerCommand('followTheCode.pickTour', () => pickTour(player)),
+    vscode.commands.registerCommand('followTheCode.next', () => player.next()),
+    vscode.commands.registerCommand('followTheCode.previous', () => player.previous()),
+    vscode.commands.registerCommand('followTheCode.end', () => player.end()),
     vscode.window.registerUriHandler({ handleUri: (uri) => handleUri(player, uri) }),
     pointHighlight,
     vscode.window.onDidChangeVisibleTextEditors(paintPoints),
-    vscode.commands.registerCommand('codeTrace.clearPoints', clearPoints),
+    vscode.commands.registerCommand('followTheCode.clearPoints', clearPoints),
   );
 }

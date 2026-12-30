@@ -7,7 +7,7 @@ import { repoName } from './repo';
 import { locate } from './symbols';
 import type { Tour, TourStep } from './tour';
 
-const ACTIVE_CONTEXT = 'codeTrace.active';
+const ACTIVE_CONTEXT = 'followTheCode.active';
 // Above this many lines, centring would push the start of the function off screen.
 const CENTER_MAX_LINES = 20;
 const FADE_STEP_MS = 110;
@@ -117,7 +117,7 @@ export class TourPlayer implements vscode.Disposable {
   async start(tour: Tour): Promise<void> {
     this.end();
     const panel = vscode.window.createWebviewPanel(
-      'codeTrace.tour',
+      'followTheCode.tour',
       tour.title,
       { viewColumn: vscode.ViewColumn.Two, preserveFocus: true },
       { enableScripts: true },

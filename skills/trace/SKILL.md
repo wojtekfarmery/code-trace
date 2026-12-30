@@ -5,7 +5,7 @@ description: Trace how a piece of code works step by step and play it as a tour 
 
 # Trace
 
-The user wants to understand how something works by stepping through the real code in VS Code. Your output is a `.tour` file that the Code Trace extension plays automatically, not a long chat answer.
+The user wants to understand how something works by stepping through the real code in VS Code. Your output is a `.tour` file that the Follow the Code extension plays automatically, not a long chat answer.
 
 ## Steps
 
@@ -24,7 +24,7 @@ The user wants to understand how something works by stepping through the real co
 5. Write the tour to `~/.claude/tours/<short-kebab-slug>.tour`. Never write tours inside a repo.
 6. Open it. This brings VS Code to the front, highlights step 1 and opens the explanation panel:
    ```bash
-   open "vscode://wojtekfarmery.code-trace/open?tour=$HOME/.claude/tours/<slug>.tour"
+   open "vscode://wojtekfarmery.follow-the-code/open?tour=$HOME/.claude/tours/<slug>.tour"
    ```
 7. In chat, reply with just the tour title and one line on what it covers.
 
