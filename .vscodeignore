@@ -1,0 +1,5 @@
+src/
+skills/
+node_modules/
+tsconfig.json
+*.vsix

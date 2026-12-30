@@ -1,0 +1,106 @@
+{
+  "name": "code-trace",
+  "displayName": "Code Trace",
+  "description": "Plays Claude Code trace tours in VS Code: highlights each step in the editor with an explanation panel beside it.",
+  "publisher": "wojtekfarmery",
+  "version": "0.14.0",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/wojtekfarmery/code-trace.git"
+  },
+  "bugs": {
+    "url": "https://github.com/wojtekfarmery/code-trace/issues"
+  },
+  "homepage": "https://github.com/wojtekfarmery/code-trace#readme",
+  "categories": [
+    "Education",
+    "Other"
+  ],
+  "keywords": [
+    "claude",
+    "claude code",
+    "code tour",
+    "trace",
+    "walkthrough"
+  ],
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "main": "./out/extension.js",
+  "activationEvents": [
+    "onUri",
+    "onStartupFinished"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "codeTrace.pickTour",
+        "title": "Trace: Open Tour",
+        "icon": "$(map)"
+      },
+      {
+        "command": "codeTrace.next",
+        "title": "Trace: Next Step"
+      },
+      {
+        "command": "codeTrace.previous",
+        "title": "Trace: Previous Step"
+      },
+      {
+        "command": "codeTrace.end",
+        "title": "Trace: End Tour"
+      },
+      {
+        "command": "codeTrace.clearPoints",
+        "title": "Trace: Clear Pointers"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "codeTrace.pickTour",
+        "key": "ctrl+alt+t",
+        "mac": "ctrl+alt+cmd+t"
+      },
+      {
+        "command": "codeTrace.next",
+        "key": "ctrl+.",
+        "mac": "ctrl+.",
+        "when": "codeTrace.active"
+      },
+      {
+        "command": "codeTrace.previous",
+        "key": "ctrl+,",
+        "mac": "ctrl+,",
+        "when": "codeTrace.active"
+      }
+    ],
+    "menus": {
+      "commandPalette": [
+        {
+          "command": "codeTrace.next",
+          "when": "codeTrace.active"
+        },
+        {
+          "command": "codeTrace.previous",
+          "when": "codeTrace.active"
+        },
+        {
+          "command": "codeTrace.end",
+          "when": "codeTrace.active"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "build": "tsc -p .",
+    "package": "npm run build && vsce package -o code-trace.vsix",
+    "install-ext": "npm run package && code --install-extension code-trace.vsix --force"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/vscode": "~1.90.0",
+    "@vscode/vsce": "^3.2.0",
+    "typescript": "^5.6.0"
+  }
+}

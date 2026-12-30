@@ -1,0 +1,59 @@
+# Code Trace
+
+Ask Claude Code how something works and step through the answer in VS Code. Each step highlights the real code, with an explanation panel beside it.
+
+## Install
+
+You need two pieces: the extension plays tours, and the Claude Code skill writes them.
+
+1. Install **Code Trace** from the VS Code Marketplace.
+2. Install the skill:
+
+   ```bash
+   npx skills add https://github.com/wojtekfarmery/code-trace
+   ```
+
+## Use
+
+In Claude Code:
+
+```
+/trace how does a login request get authenticated?
+```
+
+Claude follows the code, writes a tour to `~/.claude/tours/`, and opens it in VS Code. The skill opens tours with the macOS `open` command; on other systems, use **Trace: Open Tour**.
+
+| Command | Mac | Windows / Linux |
+| --- | --- | --- |
+| Trace: Open Tour | `Ctrl+Alt+Cmd+T` | `Ctrl+Alt+T` |
+| Trace: Next Step | `Ctrl+.` | `Ctrl+.` |
+| Trace: Previous Step | `Ctrl+,` | `Ctrl+,` |
+| Trace: End Tour | | |
+| Trace: Clear Pointers | | |
+
+Tours store absolute file paths, so they only open on the machine they were written on.
+
+## Code pointers (optional)
+
+The extension also handles links that jump to a range of lines and keep it highlighted. To have Claude use them in normal answers, add this to your `~/.claude/CLAUDE.md`:
+
+```markdown
+When you reference code, link it as
+`[file.ts:42-51](vscode://wojtekfarmery.code-trace/point?at=/abs/path/file.ts:42-51)`.
+Read the lines first, never guess them, and URL-encode spaces.
+```
+
+Repeat `at` to highlight several places, and add `reset=1` to clear the previous highlights.
+
+## Development
+
+```bash
+npm install
+npm run install-ext
+```
+
+This builds `code-trace.vsix` and installs it in VS Code.
+
+## License
+
+MIT
